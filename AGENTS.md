@@ -90,7 +90,25 @@
     An added benefit is that it's very obvious that when, failed_when, changed_when, and handlers are actually (AND) lists.
 
 - Never use equal signs (=) where colons (:) are possible.
-- Never use Jinja in tasks or handlers. Instead, use a mapping in vars/main.yml to determine a value.
+- Keep Jinja in tasks and handlers simple. A plain variable `"{{ xyz_state }}"` or a short, readable filter such as `"{{ item.state | default('present') }}"` is fine. Anything harder to read (conditionals, string joining, several chained filters, regular expressions) is computed in `vars/main.yml` and the task refers to that role variable by its name. Readability is what counts.
+- Lists with items are always written top to bottom, one item per line, also when there is a single item (`when`, `failed_when`, `changed_when`, `notify`, `tags`, `loop`, packages). Never `key: [ "a", "b" ]`. An empty list or map is written as `[]` or `{}`. A list literal inside a condition, `xyz in [ "a", "b" ]`, is fine: it is the most readable form there.
+- A condition that needs `and` and `or` is written as list items (AND) with the `or` group in parentheses, one condition per line, for example:
+
+    ```yaml
+    when:
+      - >-
+        (
+          ansible_facts['distribution'] == "Amazon"
+          and ansible_facts['distribution_major_version'] == "2"
+        )
+        or
+        (
+          ansible_facts['os_family'] == "RedHat"
+        )
+    ```
+
+- Task names start with a lowercase prefix that names the area, then a capitalised sentence, for example `assert | Test xyz_port`. Tasks in `tasks/main.yml` don't need a prefix: `Install xyz`.
+- Use `ansible_facts['os_family']`, never the injected `ansible_os_family` (injected facts are deprecated).
 - Try to resolve values in vars/main.yml to prevent unnecessary when conditions.
 - Prefer modules over `ansible.builtin.shell` and `ansible.builtin.command`.
 - Packages should not use `latest` as a version, unless the role is intended to update the package.
