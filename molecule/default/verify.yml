@@ -1,4 +1,6 @@
 ---
+# Check that Ansible can manage the node after bootstrapping: python, facts,
+# modules, privilege escalation and package management.
 - name: Verify
   hosts: all
   become: false
@@ -8,48 +10,49 @@
     - name: Test connection
       ansible.builtin.ping:
 
-    - name: Try the package module
-      ansible.builtin.package:
-        name: gzip
-        state: present
+    - name: Check the facts gathered with the installed python
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['python']['version']['major'] == 3
+          - ansible_facts['distribution'] is defined
+          - ansible_facts['pkg_mgr'] != "unknown"
+        quiet: true
 
-    - name: Check if python is installed
+    - name: Check that python3 runs
       ansible.builtin.command:
         cmd: python3 --version
       changed_when: false
-      register: python_version
 
-    - name: Show python version
-      ansible.builtin.debug:
-        var: python_version.stdout
-
-    # Add specific checks for Fedora to debug sudo issues
-    - name: Check sudo configuration
+    - name: Check that sudo is installed
       ansible.builtin.command:
-        cmd: "{{ item }}"
-      loop:
-        - "id"
-        - "whoami"
-        - "sudo -V"
-      register: sudo_check
+        cmd: sudo --version
       changed_when: false
-      ignore_errors: true
-      when: ansible_facts['distribution'] == "Fedora"
 
-    - name: Show sudo configuration
-      ansible.builtin.debug:
-        var: sudo_check
-      when: ansible_facts['distribution'] == "Fedora"
-
-    - name: Check sudoers file
+    - name: Become root
       ansible.builtin.command:
-        cmd: "cat /etc/sudoers"
-      register: sudoers_content
+        cmd: id --user
+      become: true
+      register: verify_become
       changed_when: false
-      ignore_errors: true
-      when: ansible_facts['distribution'] == "Fedora"
 
-    - name: Show sudoers content
-      ansible.builtin.debug:
-        var: sudoers_content
-      when: ansible_facts['distribution'] == "Fedora"
+    - name: Check that become gives root
+      ansible.builtin.assert:
+        that:
+          - verify_become.stdout == "0"
+        quiet: true
+
+    - name: Install a package with the package module
+      ansible.builtin.package:
+        name: gzip
+        state: present
+      become: true
+
+    - name: Read the installed packages
+      ansible.builtin.package_facts:
+
+    - name: Check that the bootstrap packages are installed
+      ansible.builtin.assert:
+        that:
+          - "'sudo' in ansible_facts['packages']"
+          - "'gzip' in ansible_facts['packages']"
+        quiet: true

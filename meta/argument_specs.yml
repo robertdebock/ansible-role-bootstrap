@@ -16,3 +16,7 @@ argument_specs:
         type: "int"
         default: 3
         description: "Time (in seconds) to wait for connection."
+      bootstrap_become:
+        type: "bool"
+        default: false
+        description: "Use become (sudo) to install the remaining packages once python is available. Set it when connecting as an unprivileged user."
