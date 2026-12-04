@@ -30,7 +30,7 @@
 
     - name: Become root
       ansible.builtin.command:
-        cmd: id --user
+        cmd: id -u
       become: true
       register: verify_become
       changed_when: false
