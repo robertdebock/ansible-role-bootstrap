@@ -41,15 +41,15 @@ jobs:
           - image: "enterpriselinux"
             tag: "9"
           - image: "debian"
-            tag: "latest"
+            tag: "13"
           - image: "debian"
-            tag: "bookworm"
+            tag: "12"
           - image: "fedora"
             tag: "latest"
           - image: "ubuntu"
-            tag: "latest"
+            tag: "24.04"
           - image: "ubuntu"
-            tag: "jammy"
+            tag: "22.04"
     steps:
       - name: checkout
         uses: actions/checkout@v5
