@@ -35,6 +35,8 @@ molecule:
       - image: "fedora"
         tag: "latest"
       - image: "ubuntu"
+        tag: "26.04"
+      - image: "ubuntu"
         tag: "24.04"
       - image: "ubuntu"
         tag: "22.04"
