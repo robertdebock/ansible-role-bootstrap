@@ -1,3 +1,4 @@
 ---
 collections:
+  # Only needed on Alpine: ansible-core redirects the package module to community.general.apk there.
   - name: community.general
