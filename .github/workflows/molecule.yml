@@ -56,6 +56,8 @@ jobs:
             tag: "latest"
           - image: "opensuse"
             tag: "16.1"
+          - image: "archlinux"
+            tag: "latest"
     steps:
       - name: checkout
         uses: actions/checkout@v5

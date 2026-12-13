@@ -44,6 +44,8 @@ molecule:
         tag: "latest"
       - image: "opensuse"
         tag: "16.1"
+      - image: "archlinux"
+        tag: "latest"
 
 galaxy:
   image: python:3.13
