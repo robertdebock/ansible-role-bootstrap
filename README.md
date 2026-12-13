@@ -72,7 +72,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 |[Fedora](https://hub.docker.com/r/robertdebock/fedora)|all|
 |[Ubuntu](https://hub.docker.com/r/robertdebock/ubuntu)|all|
 |[opensuse](https://hub.docker.com/r/robertdebock/opensuse)|all|
-|[Archlinux](https://hub.docker.com/r/robertdebock/archlinux)|all|
+|[ArchLinux](https://hub.docker.com/r/robertdebock/archlinux)|all|
 
 The minimum version of Ansible (ansible-core) required is 2.20, tests are done with the latest release of ansible-core.
 
